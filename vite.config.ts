@@ -18,7 +18,7 @@ export default defineConfig(({ mode }) => {
 		],
 		build: {
 			minify: true,
-			rollupOptions: {
+			rolldownOptions: {
 				input: `src/main.ts`,
 				output: {
 					chunkFileNames: `[name].js`,
