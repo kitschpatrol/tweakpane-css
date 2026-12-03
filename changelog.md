@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 (Node.js support requirements have sometimes increased in minor or patch releases.)
 
+Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
+
+## [2.6.5] - 2026-12-03
+
+### Documentation
+
+- Revise the README’s pull request guidance and link to `chagent` and the project changelog.
+
+### Maintenance
+
+- Update the bundled dependency requirements to Svelte `^5.59.2` and Svelte Tweakpane UI `^1.6.4`.
+- Refresh shared-config, Playwright, the Svelte Vite plugin, and `svelte-check`.
+- Update Vite to `^8.4.1`, migrate the build to `rolldownOptions`, and configure `vite-plugin-live-reload` 4 to watch `dist/main.js` during development.
+- Update pnpm to `12.25.1`, refresh the minimum release age exceptions for Svelte Tweakpane UI and its plugins, and remove the explicit `unrs-resolver` build approval.
+- Backfill the project changelog, run `chagent` (`^0.9.0`) during version bumps, and update the GitHub release and release notes actions.
+- Update the pnpm and Node.js setup actions in CI and dependency updates, along with the actions that open dependency update PRs and sync repository metadata.
+
 ## [2.6.4] - 2026-11-02
 
 ### Maintenance
@@ -391,3 +408,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [2.6.2]: https://github.com/kitschpatrol/tweakpane-css/compare/v2.6.1...v2.6.2
 [2.6.3]: https://github.com/kitschpatrol/tweakpane-css/compare/v2.6.2...v2.6.3
 [2.6.4]: https://github.com/kitschpatrol/tweakpane-css/compare/v2.6.3...v2.6.4
+[2.6.5]: https://github.com/kitschpatrol/tweakpane-css/compare/v2.6.4...v2.6.5
