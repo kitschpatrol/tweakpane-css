@@ -3,7 +3,7 @@ import { svelte, vitePreprocess } from '@sveltejs/vite-plugin-svelte'
 import { defineConfig } from 'vite'
 import { liveReload } from 'vite-plugin-live-reload'
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ command, mode }) => {
 	const production = mode === 'production'
 
 	return {
@@ -17,6 +17,8 @@ export default defineConfig(({ mode }) => {
 			liveReload('dist/main.js'),
 		],
 		build: {
+			// Vite's dev server skips dist when emptyOutDir is enabled. Live reload watches dist/main.js.
+			emptyOutDir: command === 'serve' ? false : undefined,
 			minify: true,
 			rolldownOptions: {
 				input: `src/main.ts`,
