@@ -1,9 +1,10 @@
-allowBuilds:
-  unrs-resolver: true
 minimumReleaseAgeExclude:
-  - '@kitschpatrol/chagent@0.4.0'
-  - svelte-tweakpane-ui@1.6.3
-  - tweakpane-plugin-color-plus@0.7.1
+  - '@kitschpatrol/tweakpane-plugin-file-import@1.2.0-fork.4'
+  - '@kitschpatrol/tweakpane-plugin-image@2.0.1-fork.4'
+  - '@kitschpatrol/tweakpane-plugin-profiler@0.4.2-fork.3'
+  - '@kitschpatrol/tweakpane-plugin-rotation@0.2.1-fork.3'
+  - svelte-tweakpane-ui@1.6.4
+  - tweakpane-plugin-color-plus@0.7.3
 peerDependencyRules:
   allowedVersions:
     # Remove once the installed version declares ESLint 10 support.

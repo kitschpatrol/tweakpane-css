@@ -44,7 +44,6 @@
 
 		const store = JSON.parse(cssVariables) as Record<string, number | string>
 		// Using plain Set is appropriate here - this runs in module context before Svelte init
-		// eslint-disable-next-line svelte/prefer-svelte-reactivity
 		const processedBases = new Set<string>()
 
 		for (const [key, storedValue] of Object.entries(store)) {
