@@ -1,4 +1,4 @@
-<script context="module" lang="ts">
+<script lang="ts" module>
 	// Suffix constants for light-dark variants
 	const PRELOAD_LIGHT_SUFFIX = ':light'
 	const PRELOAD_DARK_SUFFIX = ':dark'
@@ -158,8 +158,11 @@
 	const optionsExpandedStateKey = 'tweakpane-css-options-05860cf2958c'
 
 	// Props
+	// Legacy mode stays until a deliberate runes migration: the store bindings and
+	// `on:` handlers below depend on legacy semantics and svelte-tweakpane-ui events.
+	// svelte-ignore legacy_mode_deprecated
 	export let exclude: string[] = []
-	export let options: Options = defaultOptions
+	export let options = defaultOptions
 
 	// Store value type includes tuple for cubic-bezier
 	type StoreValue = [number, number, number, number] | number | string
@@ -426,10 +429,10 @@
 		}
 
 		// Get all the root css variable names
-		const rootCssVariables: string[] = rawCssValues
+		const rootCssVariables = rawCssValues
 			.keys()
 			// Allow exclusions via props
-			.filter((style: string) =>
+			.filter((style) =>
 				exclude.every((excludeProperty) => cleanName(excludeProperty) !== cleanName(style)),
 			)
 			.toArray()
@@ -538,8 +541,8 @@
 	}
 
 	/**
-	 * Get the final CSS value for a variable, handling light-dark and
-	 * cubic-bezier reconstruction
+	 * Get the final CSS value for a variable, handling light-dark and cubic-bezier
+	 * reconstruction
 	 *
 	 * @param store The store to get the value from
 	 * @param variableName The variable name to get the value for
@@ -685,11 +688,15 @@
 				{/if}
 			{/each}
 			<Separator />
+			<!-- svelte-tweakpane-ui dispatches `click` with createEventDispatcher, which never calls callback props. -->
+			<!-- svelte-ignore event_directive_deprecated -->
 			<ButtonGrid buttons={['Copy', 'Reset']} on:click={handleClick} />
 			<!-- Two-way binding must write through to the keyed expansion-state record. -->
 			<!-- eslint-disable-next-line svelte/prefer-destructured-store-props -->
 			<Folder title="Options" bind:expanded={$expandedStateStore[optionsExpandedStateKey]}>
 				<AutoObject bind:object={$optionsStore} />
+				<!-- svelte-tweakpane-ui dispatches `click` with createEventDispatcher, which never calls callback props. -->
+				<!-- svelte-ignore event_directive_deprecated -->
 				<Button title="Reset Options" on:click={resetOptions} />
 			</Folder>
 		{/if}
